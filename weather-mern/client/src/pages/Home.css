@@ -1,0 +1,87 @@
+.home { min-height: 100vh; position: relative; overflow-x: hidden; }
+
+/* Background orbs */
+.bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px); opacity: 0.15;
+  animation: orb-drift 14s ease-in-out infinite;
+}
+.orb1 { width: 600px; height: 600px; background: #1d4ed8; top: -200px; left: -200px; animation-delay: 0s; }
+.orb2 { width: 500px; height: 500px; background: #7c3aed; bottom: -150px; right: -150px; animation-delay: -5s; }
+.orb3 { width: 400px; height: 400px; background: #0891b2; top: 45%; left: 45%; animation-delay: -10s; }
+
+/* Layout */
+.page-container {
+  position: relative; z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px);
+  min-height: 100vh;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+/* Header */
+.page-header {
+  display: flex; align-items: center; gap: 20px;
+  padding-top: 8px; flex-wrap: wrap;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-style: italic;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.logo span { color: var(--text); font-style: normal; }
+
+/* Main content */
+.page-main { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+
+/* Error banner */
+.error-banner {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  color: #fca5a5;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.error-banner button {
+  background: none; border: none; color: #fca5a5;
+  cursor: pointer; font-size: 0.85rem;
+}
+
+/* Placeholder */
+.placeholder {
+  text-align: center;
+  padding: clamp(40px, 8vh, 80px) 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.placeholder-icon { font-size: 4rem; opacity: 0.6; }
+.placeholder h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+}
+.placeholder p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 10px 0 20px;
+  display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+}
+.page-footer a { color: var(--accent); text-decoration: none; }
+.page-footer a:hover { text-decoration: underline; }
+
+/* Header responsive */
+@media (max-width: 600px) {
+  .page-header { gap: 12px; }
+  .logo { font-size: 1.5rem; }
+}

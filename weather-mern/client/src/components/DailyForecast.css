@@ -1,0 +1,46 @@
+.daily-list { display: flex; flex-direction: column; gap: 8px; }
+
+.day-row {
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 1.4fr 60px 1fr 40px;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.25s, transform 0.2s;
+}
+.day-row:hover {
+  border-color: rgba(255,255,255,0.18);
+  transform: translateX(3px);
+}
+.day-info { display: flex; flex-direction: column; gap: 2px; }
+.day-name { font-weight: 500; font-size: 0.95rem; }
+.day-desc { font-size: 0.78rem; color: var(--muted); }
+
+.day-precip { font-size: 0.78rem; color: #60a5fa; text-align: center; }
+
+.day-bar-wrap {
+  display: flex; align-items: center; gap: 8px;
+}
+.temp-lo { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.temp-hi { font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
+
+.temp-bar {
+  flex: 1; height: 4px; background: rgba(255,255,255,0.1);
+  border-radius: 4px; position: relative; overflow: hidden;
+}
+.temp-fill {
+  position: absolute; top: 0; bottom: 0;
+  background: linear-gradient(90deg, #60a5fa, #fbbf24);
+  border-radius: 4px;
+}
+
+.day-icon { font-size: 1.5rem; text-align: right; }
+
+@media (max-width: 500px) {
+  .day-row {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+  }
+  .day-bar-wrap { display: none; }
+}

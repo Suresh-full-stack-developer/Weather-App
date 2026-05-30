@@ -1,0 +1,50 @@
+.forecast-section {}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 400;
+  color: var(--muted);
+}
+.scroll-btns {
+  display: flex; gap: 6px;
+}
+.scroll-btns button {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); border-radius: 8px;
+  width: 32px; height: 32px; font-size: 1.1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: color 0.2s, border-color 0.2s;
+}
+.scroll-btns button:hover {
+  color: var(--text); border-color: var(--border-hi);
+}
+
+.hourly-track {
+  display: flex; gap: 10px;
+  overflow-x: auto; padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.hour-card {
+  flex: 0 0 auto; min-width: 84px;
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+  scroll-snap-align: start;
+  transition: border-color 0.25s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.hour-card.now {
+  border-color: rgba(94,176,245,0.45);
+  background: rgba(94,176,245,0.08);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+.hour-time { font-size: 0.72rem; color: var(--muted); }
+.hour-emoji { font-size: 1.5rem; }
+.hour-temp { font-size: 0.95rem; font-weight: 500; }
+.hour-precip { font-size: 0.7rem; color: #60a5fa; }

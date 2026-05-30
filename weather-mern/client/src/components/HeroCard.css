@@ -1,0 +1,65 @@
+.hero-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hi);
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 48px);
+  background: linear-gradient(135deg, var(--theme-from), var(--theme-to));
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.hero-bg-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 10% 20%, rgba(94,176,245,0.1), transparent);
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: center;
+}
+
+.city-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff 30%, var(--theme-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.city-country {
+  color: var(--muted); font-size: 0.9rem; margin-top: 6px;
+}
+.date-time {
+  color: var(--muted); font-size: 0.82rem; margin-top: 4px;
+}
+.condition-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+  color: var(--theme-accent);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 500;
+}
+.cond-emoji { font-size: 1.4rem; }
+
+.hero-right { text-align: right; }
+.temp-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 700; line-height: 1;
+  background: linear-gradient(180deg, #fff 40%, var(--theme-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.feels-like { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+@media (max-width: 480px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-right { text-align: left; }
+  .temp-display { font-size: 4.5rem; }
+}
